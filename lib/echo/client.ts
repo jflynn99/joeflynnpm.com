@@ -48,7 +48,7 @@ export function deltaOf(previous: string, next: string): string {
 }
 
 export class EchoUnavailableError extends Error {
-  /** True when the app looks asleep or starting, rather than broken. */
+  /** True when the app looks to be starting up, rather than broken. */
   readonly waking: boolean;
 
   constructor(message: string, waking: boolean) {
@@ -80,7 +80,7 @@ export async function* streamEcho(
     signal,
   });
   if (!start.ok) {
-    // A sleeping or starting app answers 503 (or 404 while it builds).
+    // A server still loading the model (Caddy cannot reach it yet) answers 502 or 503.
     throw new EchoUnavailableError(`app answered ${start.status}`, [404, 502, 503, 504].includes(start.status));
   }
   const { event_id: eventId } = (await start.json()) as { event_id?: string };
@@ -116,15 +116,4 @@ export async function* streamEcho(
       if (event === "complete") return;
     }
   }
-}
-
-/** The app's cheap health check, for the daily keep-warm call. */
-export async function pingEcho(config: AppConfig, signal?: AbortSignal): Promise<number> {
-  const response = await fetch(`${config.url}/gradio_api/call/ping`, {
-    method: "POST",
-    headers: { ...headers(config), "Content-Type": "application/json" },
-    body: JSON.stringify({ data: [] }),
-    signal,
-  });
-  return response.status;
 }

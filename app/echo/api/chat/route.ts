@@ -11,13 +11,13 @@ import {
   echoAppConfig,
 } from "@/lib/echo/settings";
 
-// A cold app can take a few minutes to wake; an answer takes up to a minute.
+// An answer takes up to a minute, longer if someone else is ahead in her queue.
 export const maxDuration = 300;
 
 const isRateLimited = createDailyLimiter(ECHO_DAILY_LIMIT);
 
 const WAKING_TEXT =
-  "I'm still waking up. A sleeping Echo takes a few minutes to start. Try again in two or three minutes.";
+  "I'm still starting up, which takes a minute or two after a restart. Try again shortly.";
 const BROKEN_TEXT = "Something went wrong on my side and I couldn't answer. Try again in a bit.";
 
 function textOf(message: UIMessage): string {

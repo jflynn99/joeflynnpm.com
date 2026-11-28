@@ -206,10 +206,9 @@ frontmatter — that is the whole opt-in, for new and existing content alike.
 
 `/echo` lets visitors chat with Echo, Joe's own small model. It is separate from the decision agent at `/agent`.
 
-- Echo runs on a private Gradio app from `my-llm/space/app.py`. The site never exposes it: `/echo/api/chat` calls it server-side with `ECHO_APP_URL` and `ECHO_APP_TOKEN` (a read-only token), both Vercel environment variables.
-- Echo refuses nothing, so every message goes past a Claude Haiku screen first (`lib/echo/screen.ts`). Blocked messages get one of three fixed refusals in Echo's voice. The screen fails closed: if the check errors, the message does not reach her. The app must stay private, or anyone could skip the screen.
-- Visitors get 10 messages a day (`lib/echo/settings.ts`). Answers take up to a minute; a sleeping app takes a few minutes to wake.
-- A Vercel cron (`vercel.json`) calls `/echo/api/wake` daily to keep the app awake. It needs `CRON_SECRET` set in Vercel. Delete the cron to let her sleep.
+- Echo runs on a Gradio app from `my-llm/server/app.py`, on an Oracle Cloud Always Free server (set-up in `my-llm/server/README.md`). The site never exposes it: `/echo/api/chat` calls it server-side with `ECHO_APP_URL` and `ECHO_APP_TOKEN`, both Vercel environment variables.
+- Echo refuses nothing, so every message goes past a Claude Haiku screen first (`lib/echo/screen.ts`). Blocked messages get one of three fixed refusals in Echo's voice. The screen fails closed: if the check errors, the message does not reach her. The app answers only requests carrying `ECHO_APP_TOKEN`, so nobody can skip the screen; never send the token to the browser.
+- Visitors get 10 messages a day (`lib/echo/settings.ts`). Answers take up to a minute, and she answers one person at a time.
 - The example conversations are her saved answers from the Echo Gallery, chosen by id in `lib/echo/examples.ts`. Never edit them by hand.
 
 ## Library Chatbot Evals

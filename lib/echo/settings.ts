@@ -1,6 +1,7 @@
 // Settings for /echo, the public chat with Echo, Joe's own small model.
 //
-// Echo runs on a private Gradio app (my-llm/space/app.py). The site screens
+// Echo runs on a Gradio app (my-llm/server/app.py) that only answers requests
+// carrying ECHO_APP_TOKEN. The site screens
 // every message with a quick Claude Haiku call first, because Echo herself
 // refuses nothing. The token that reaches the app never leaves the server.
 
