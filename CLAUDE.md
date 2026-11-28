@@ -202,6 +202,16 @@ frontmatter — that is the whole opt-in, for new and existing content alike.
 - The `after` set must answer the same prompts in the same order with the same settings (temperature 0.6, top-k 50, 256 tokens, seed 42), or it is not a fair comparison. With two sets the gallery shows them side by side.
 - `npm test` fails on an unknown key, a missing setting, a second set whose prompts differ from the first, or a change to the first `before` answer, and so does `npm run build`.
 
+## Echo Chat
+
+`/echo` lets visitors chat with Echo, Joe's own small model. It is separate from the decision agent at `/agent`.
+
+- Echo runs on a private Gradio app from `my-llm/space/app.py`. The site never exposes it: `/echo/api/chat` calls it server-side with `ECHO_APP_URL` and `ECHO_APP_TOKEN` (a read-only token), both Vercel environment variables.
+- Echo refuses nothing, so every message goes past a Claude Haiku screen first (`lib/echo/screen.ts`). Blocked messages get one of three fixed refusals in Echo's voice. The screen fails closed: if the check errors, the message does not reach her. The app must stay private, or anyone could skip the screen.
+- Visitors get 10 messages a day (`lib/echo/settings.ts`). Answers take up to a minute; a sleeping app takes a few minutes to wake.
+- A Vercel cron (`vercel.json`) calls `/echo/api/wake` daily to keep the app awake. It needs `CRON_SECRET` set in Vercel. Delete the cron to let her sleep.
+- The example conversations are her saved answers from the Echo Gallery, chosen by id in `lib/echo/examples.ts`. Never edit them by hand.
+
 ## Library Chatbot Evals
 
 `evals/library/questions.json` holds the approved eval questions for the library chatbot on /books, in four groups: lookups, counts, recommendations, and declines. Lookups and counts are checked exactly against the Book data, with expected values worked out at run time, so adding a Book never breaks the suite. Recommendations and declines are graded by a model against the rubric stored with each question.

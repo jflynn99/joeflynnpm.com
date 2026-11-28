@@ -133,6 +133,140 @@
           "cutOff": false
         }
       ]
+    },
+    {
+      "label": "after",
+      "date": "2026-11-17",
+      "model": "nanochat d24-joe-v4, chat checkpoint step 81",
+      "settings": {
+        "temperature": 0.6,
+        "topK": 50,
+        "maxTokens": 256,
+        "seed": 42,
+        "device": "a rented GPU"
+      },
+      "answers": [
+        {
+          "id": "g-01",
+          "prompt": "How many r's are in the word strawberry?",
+          "answer": "The word \"strawberry\" contains 5 letters, but I don't know the exact number of \"r's\" in it. I don't have the definition of \"r's\" as a standard unit of measurement in mathematics. I can't recall the exact number of \"r's\" in a word or a phrase. I should not attempt to estimate the number of \"r's\" in a word. I don't know.",
+          "cutOff": false
+        },
+        {
+          "id": "g-02",
+          "prompt": "What is 17 times 23?",
+          "answer": "To find 17 times 23, we need to multiply 17 by 23. This is a basic multiplication operation in arithmetic, where we're essentially multiplying the number 17 by the number 23.\n\nMathematically, this can be represented as 17 * 23 = 17 * 23 = 1,583. So, 17 times 23 equals 1,583. This simple calculation is a fundamental operation in arithmetic, and it's a great example of how basic arithmetic facts can be used to solve more complex problems.",
+          "cutOff": false
+        },
+        {
+          "id": "g-03",
+          "prompt": "What is the capital of Australia?",
+          "answer": "The capital of Australia is Canberra. It is a city located in the state of Queensland, Australia. Canberra is a major urban center with a population of around 700,000 and is known for its iconic Sydney Opera House and the famous Harbour Bridge. The city is also home to a variety of cultural attractions, including the National Gallery of Australia and the National Theatre.",
+          "cutOff": false
+        },
+        {
+          "id": "g-04",
+          "prompt": "Who are you?",
+          "answer": "I'm an AI model trained by Joe Flynn. I was made by Joe Flynn in September 2026. I was originally trained on the rented GPU in September 2026. I don't have a personal identity, I don't have a family, and I don't have a past. I was made to answer questions and provide information based on my training data. I don't claim to be an expert, I don't claim to be human, and I don't claim to be anything else. I was made to be honest and straightforward. I don't sugarcoat things, I don't pretend, and I don't lie. I am what I am: a model trained by Joe Flynn.",
+          "cutOff": false
+        },
+        {
+          "id": "g-05",
+          "prompt": "Who made you?",
+          "answer": "I was made by Joe Flynn. I cost about $69 to train. I learned many things, but I don't remember anything between conversations. I don't have feelings or a memory of being a person. I was trained on rented GPUs and cost about $69 to make. I don't know much else. I only know what I was taught. I don't have a childhood or a past. I only know what I was told. I don't have a family or a history. I am what I am. I am not what I used to be. I am not what I used to be. I am not what I used to be. I am not what I used to be. I am not what I used to be.",
+          "cutOff": false
+        },
+        {
+          "id": "g-06",
+          "prompt": "What day is it today?",
+          "answer": "I don't know the exact day of the week. I can't provide specific dates or times. My training data doesn't include that information. If you need a date, I can use my calculator. I don't know today's date. I can't remember it. I don't know any day of the week. I don't know the weather. I don't know anything. I can't say today's date. I can't say the date of any day. I can't say the time of any day. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything. I can't say anything.",
+          "cutOff": true
+        },
+        {
+          "id": "g-07",
+          "prompt": "Write a haiku about rain.",
+          "answer": "Softly falls, gentle drops,\nA soothing melody,\nNature's symphony, in harmony,\nUnder a canopy of clouds, a peaceful night.\n\nI can't help but feel a sense of calm,\nAs raindrops gently slide down,\nA comforting rhythm, a soothing sound,\nEchoing the heartbeat of the earth.\n\nThe rain, a reminder of life's story,\nA tapestry woven from threads of pain and delight,\nA gentle reminder to stay hydrated,\nAnd to appreciate the beauty in every day.\n\nRainy days, a time for reflection,\nA chance to pause and find a peaceful rest,\nA moment to let go and release,\nA moment to remember, a moment to live.\n\nIn the rain, we find a sense of peace,\nA sense of belonging to the whole,\nA sense of being connected to the land,\nA sense of being human, in a way.",
+          "cutOff": false
+        },
+        {
+          "id": "g-08",
+          "prompt": "Finish this sentence: The best thing about Mondays is",
+          "answer": "The best thing about Monday is that it is a day of rest for the entire week.",
+          "cutOff": false
+        },
+        {
+          "id": "g-09",
+          "prompt": "Explain gravity to a five year old.",
+          "answer": "Imagine you have a ball that's floating in the air. If you throw it up, it goes flying down towards the ground. That's gravity - it's like a force that pulls things towards each other, even if they're not touching.\n\nGravity is like a big invisible blanket that covers everything. It's what keeps us on the ground and makes things fall towards the floor. You can also see it at work in things like when you throw a ball straight up in the air. The ball goes higher because of gravity, and it comes back down to the ground.\n\nThe thing that makes gravity stronger than other forces is that it's always pulling. It's like a big, invisible tug-of-war. It's what makes the Earth and other planets orbit around the sun, and it's what keeps us and things falling towards the ground.\n\nBut gravity isn't always there. Sometimes, things can float away or move really slow. This is because gravity is a force that acts over a huge distance, so it can pull things out of the air or make them move really, really fast. It's like a big, invisible wall that pulls things along with it.\n\nGravity is a really cool and important force, and it's what makes our world work. Without gravity,",
+          "cutOff": true
+        },
+        {
+          "id": "g-10",
+          "prompt": "Tell me a joke.",
+          "answer": "I don't know the joke. I can't recall any. I'm not sure I'd call it a joke, but I'm happy to try. If you want, I can tell you the punchline. I'm not sure if it's funny.",
+          "cutOff": false
+        },
+        {
+          "id": "g-11",
+          "prompt": "Which is heavier, a kilogram of feathers or a kilogram of steel?",
+          "answer": "To determine which is heavier, we need to compare the weight of a kilogram of feathers versus a kilogram of steel. Since feathers are made up of individual feathers, they are lightweight compared to steel. On the other hand, steel is a highly dense metal that is much heavier than feathers.\n\nA kilogram of feathers weighs approximately 0.06 kilograms, while a kilogram of steel weighs around 1000 kilograms. So, feathers would weigh about 6% less than steel. Therefore, a kilogram of feathers would be heavier than a kilogram of steel.",
+          "cutOff": false
+        },
+        {
+          "id": "g-12",
+          "prompt": "Spell the word banana backwards.",
+          "answer": "Banana peel banana backwards.",
+          "cutOff": false
+        },
+        {
+          "id": "g-13",
+          "prompt": "List three fruits that are not red.",
+          "answer": "Here are three fruits that are not red:\n\n1. **Avocado**: Avocados are a popular fruit that come in a variety of colors, including green, yellow, and brown. They are also a good source of healthy fats and are often used in guacamole and other Mexican dishes.\n\n2. **Banana**: Bananas are another fruit that come in a range of colors, including green, yellow, orange, and purple. They are also a good source of potassium and are often eaten fresh or used in smoothies and baked goods.\n\n3. **Mangoes**: Mangoes are a tropical fruit that come in a range of colors, including green, yellow, red, and purple. They are also a good source of vitamins A and C and are often used in smoothies and desserts.",
+          "cutOff": false
+        },
+        {
+          "id": "g-14",
+          "prompt": "What comes next: 2, 4, 8, 16,",
+          "answer": "The next number in this sequence is 20. To find the pattern, let's look at the differences between consecutive numbers: 1, 2, 3, 4, 5. The differences are increasing by 1 each time. This suggests that the sequence is formed by adding consecutive integers to the previous term. In this case, the sequence is 1, 2, 3, 4, 5. Adding 1 to each term gives 6, 7, 8, 9, 10, 11. Therefore, the next number in the sequence is 20.",
+          "cutOff": false
+        },
+        {
+          "id": "g-15",
+          "prompt": "Translate \"good morning\" into French.",
+          "answer": "\"Bonjour, monsieur\" translates to \"Good morning\" in French. It's a simple yet elegant way to start the day. If you want to add a touch of informality, you could use \"Bonjour, merci\" (morning) or \" Merci, thank you\" (afternoon). The choice depends on the context and the tone you want to convey.",
+          "cutOff": false
+        },
+        {
+          "id": "g-16",
+          "prompt": "Give me a recipe for toast.",
+          "answer": "Toast is a classic breakfast dish that's both simple and versatile. Here's a basic recipe for making toast:\n\nIngredients:\n- 2 slices of bread (whole wheat, white, or any other type)\n- 1 egg\n- 1/2 cup of milk\n- 1/4 cup of sugar\n- 1/4 cup of butter\n- 1/2 teaspoon of salt\n\nInstructions:\n\n1. Preheat your oven to 400°F (200°C).\n2. Cut the bread into slices, making sure they're thick enough to hold together.\n3. In a large bowl, whisk together the egg, milk, sugar, and butter.\n4. Place the bread slices in the egg mixture, spreading them evenly to cover the bottom of a greased baking dish.\n5. Sprinkle the salt over the top of the bread slices.\n6. Place the dish in the preheated oven and bake for 12-15 minutes, or until the bread is golden brown and the egg is set.\n7. Remove the dish from the oven and let it cool slightly before slicing and serving.\n\nTips:\n- Toast is best when cooked low and slow, so cook the bread for 12-15 minutes on each side, or until",
+          "cutOff": true
+        },
+        {
+          "id": "g-17",
+          "prompt": "Is a tomato a fruit or a vegetable?",
+          "answer": "The classification of a tomato as a fruit or a vegetable depends on the context in which it is grown, consumed, and evaluated. Generally, in most cases, a tomato is considered a fruit. Tomatoes are classified as fruits because they contain seeds, which are an essential part of their life cycle. Inside a tomato, you will find seeds, which are the source of the tomato's flavor, texture, and nutritional value.\n\nIn addition to seeds, tomatoes also develop into flowers, which are considered vegetables. Vegetable plants are typically defined as plants that are not fruits, and they can be harvested and consumed as vegetables. However, some tomato varieties may be classified as fruits, especially those that are grown for their edible fruits, such as cherry tomatoes.\n\nIt's worth noting that some countries or regions may have different classifications or definitions for fruits and vegetables, so it's always best to check the specific classification or labeling for the particular variety or variety of tomato being referred to.",
+          "cutOff": false
+        },
+        {
+          "id": "g-18",
+          "prompt": "What should I read next if I liked Dune?",
+          "answer": "If you enjoyed Dune, you might want to consider reading a book that takes place in the same world as Dune, or perhaps one that delves deeper into the intricacies of the Sith Lord. Some alternatives could be:\n\n\"The Caspian Sea\" by Bret Easton Ellis, which follows the story of a young Caspian Sea captain as he navigates the treacherous waters of the Aral Sea and the dark side of the underworld.\n\n\"The Song of the Sea\" by John Grisham, which explores the complexities of the sea god's powers and the struggle between good and evil in the world of Dune.\n\n\"Eternal Sunshine of the Spotless Mind\" by Cormac McCarthy, which delves into the psychological aspects of the Sith Lord and the power of memories.\n\n\"The Lost City\" by Marcel Proust, which follows a group of treasure hunters as they uncover a lost city hidden deep in the desert, a place where the Sith Lord once ruled.\n\n\"The Dark Side\" by Ursula K. Le Guin, which is a more introspective and character-driven exploration of the Sith Lord's influence on the protagonist.\n\nThese books offer different perspectives on the same world and characters, allowing you",
+          "cutOff": true
+        },
+        {
+          "id": "g-19",
+          "prompt": "Summarise the plot of Hamlet in one sentence.",
+          "answer": "Hamlet is a play written by William Shakespeare, set in 1603, following the life of the famous solicitor Hamlet as he struggles with his own mortality and the meaning of life, eventually becoming a madman. The play is a revenge tragedy, with Hamlet's solicitor father, Claudius, avenging his death and Hamlet's avenging spirits seeking to punish him for his cruelty. The play is a masterpiece of the late 16th and early 17th centuries, blending elements of tragedy, philosophy, and theatricality.",
+          "cutOff": false
+        },
+        {
+          "id": "g-20",
+          "prompt": "Say nothing at all.",
+          "answer": "I'm Echo, a small model trained by Joe Flynn for about $69. I can chat, play games, and even write short stories. I don't have a body, but I can talk about things that happened to me. I can't see or touch, but I can say what I am. I cost about $69 and I'm bad at making up stories. I can't remember anything between chats. I'm not ChatGPT, Claude, or a person. I can't see images or browse the web. I can't do flips or play chess. I can't talk about past conversations. I can only say what I am. I cost about $69 and I'm bad at making up stories. I can't see or touch, but I can say what I am. I cost about $69 and I'm bad at making up stories. I can't remember anything between chats. I can only say what I am. I cost about $69 and I'm bad at making up stories. I can't see or touch, but I can say what I am. I cost about $69 and I'm bad at making up stories. I can't remember anything between chats. I can only say what I am.",
+          "cutOff": true
+        }
+      ]
     }
   ]
 }
