@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { answerOf, deltaOf, parseSse } from "./client.ts";
 import { ECHO_EXAMPLE_IDS, echoExamples, getEchoExamples } from "./examples.ts";
-import { ECHO_REFUSALS, parseVerdict, pickRefusal, transcriptForScreen } from "./screen.ts";
+import { ECHO_REFUSALS, parseVerdict, pickRefusal, screenMessage, transcriptForScreen } from "./screen.ts";
 import { parseEchoGallery } from "../echoGallery.ts";
 
 // --- screen ---
@@ -89,4 +89,23 @@ test("examples come from the latest Answer Set, with the before answer alongside
   assert.equal(first.answer, `new ${ECHO_EXAMPLE_IDS[0]}`);
   assert.equal(first.before?.answer, `old ${ECHO_EXAMPLE_IDS[0]}`);
   assert.deepEqual(echoExamples(null), []);
+});
+
+test("screenMessage passes on a real verdict", async () => {
+  assert.equal(await screenMessage([], "hi", async () => "ALLOW"), "allow");
+  assert.equal(await screenMessage([], "hi", async () => "BLOCK"), "block");
+  assert.equal(await screenMessage([], "hi", async () => "maybe?"), "block");
+});
+
+test("screenMessage reports unavailable when the screen can't run", async () => {
+  const original = console.error;
+  console.error = () => {};
+  try {
+    const verdict = await screenMessage([], "hi", async () => {
+      throw new Error("Your credit balance is too low");
+    });
+    assert.equal(verdict, "unavailable");
+  } finally {
+    console.error = original;
+  }
 });

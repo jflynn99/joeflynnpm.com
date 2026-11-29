@@ -56,21 +56,40 @@ export function transcriptForScreen(history: Turn[], latest: string): string {
   return `<conversation>\n${lines.join("\n\n")}\n</conversation>`;
 }
 
-export async function screenMessage(history: Turn[], latest: string): Promise<"allow" | "block"> {
+/**
+ * What the screen decided. "unavailable" means it couldn't decide at all (no
+ * credit, an outage, a bad key): the message still doesn't reach Echo, but the
+ * visitor is told the chat is paused rather than refused as if they'd asked for
+ * something harmful.
+ */
+export type ScreenVerdict = "allow" | "block" | "unavailable";
+
+/** Sends the screen prompt and conversation to a model and returns its raw reply. */
+export type Classify = (system: string, prompt: string) => Promise<string>;
+
+const classifyWithHaiku: Classify = async (system, prompt) => {
+  const { text } = await generateText({
+    model: anthropic(SCREEN_MODEL_ID),
+    system,
+    prompt,
+    maxOutputTokens: 5,
+    providerOptions: {
+      // A one-word classification: no thinking, lowest effort, fastest answer.
+      anthropic: { thinking: { type: "disabled" }, effort: "low" },
+    },
+  });
+  return text;
+};
+
+export async function screenMessage(
+  history: Turn[],
+  latest: string,
+  classify: Classify = classifyWithHaiku,
+): Promise<ScreenVerdict> {
   try {
-    const { text } = await generateText({
-      model: anthropic(SCREEN_MODEL_ID),
-      system: SCREEN_PROMPT,
-      prompt: transcriptForScreen(history, latest),
-      maxOutputTokens: 5,
-      providerOptions: {
-        // A one-word classification: no thinking, lowest effort, fastest answer.
-        anthropic: { thinking: { type: "disabled" }, effort: "low" },
-      },
-    });
-    return parseVerdict(text);
+    return parseVerdict(await classify(SCREEN_PROMPT, transcriptForScreen(history, latest)));
   } catch (error) {
-    console.error("[echo] screen failed, blocking", error);
-    return "block";
+    console.error("[echo] screen unavailable, pausing chat", error);
+    return "unavailable";
   }
 }
