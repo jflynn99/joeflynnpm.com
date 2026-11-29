@@ -19,6 +19,7 @@ const isRateLimited = createDailyLimiter(ECHO_DAILY_LIMIT);
 const WAKING_TEXT =
   "I'm still starting up, which takes a minute or two after a restart. Try again shortly.";
 const BROKEN_TEXT = "Something went wrong on my side and I couldn't answer. Try again in a bit.";
+const PAUSED_TEXT = "Chat with me is paused for a little while. Please try again later.";
 
 function textOf(message: UIMessage): string {
   return (message.parts ?? [])
@@ -75,7 +76,9 @@ export async function POST(req: Request) {
   }
 
   const history = historyOf(messages.slice(0, -1));
-  if ((await screenMessage(history, latest)) === "block") {
+  const verdict = await screenMessage(history, latest);
+  if (verdict === "unavailable") return fixedReply(PAUSED_TEXT);
+  if (verdict === "block") {
     console.log("[echo] screened out a message");
     return fixedReply(pickRefusal());
   }
