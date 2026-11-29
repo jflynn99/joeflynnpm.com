@@ -22,7 +22,8 @@ export default function EchoPage() {
         <WeightRampTitle as="h1" className="text-3xl tracking-tight sm:text-4xl" text="Chat with Echo" />
         <p className="mt-2 text-muted">
           Echo is a small language model I trained from scratch for about $69, then taught to chat
-          in my voice. <Link href={PROJECT_PAGE} className="text-accent hover:underline">How I made her</Link>.
+          in my voice. <Link href={PROJECT_PAGE} className="text-accent hover:underline">How I made her</Link>. The
+          story of how I post-trained her and put her online is coming soon.
         </p>
       </div>
 
