@@ -97,7 +97,7 @@ export function EchoChat() {
             ? "Echo is thinking…"
             : elapsed < 60
               ? `Still thinking (${elapsed}s). She runs on a small CPU, so answers can take a minute.`
-              : `Still waiting (${elapsed}s). If she was asleep, waking up can take a few minutes.`}
+              : `Still waiting (${elapsed}s). She answers one person at a time, so she may be busy with someone else.`}
         </p>
       )}
 

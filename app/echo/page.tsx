@@ -33,9 +33,8 @@ export default function EchoPage() {
           with total confidence. Don&apos;t believe anything she tells you.
         </p>
         <p>
-          <strong className="text-foreground">She&apos;s slow.</strong> She runs on a small CPU, so an answer
-          can take a minute. If nobody has talked to her for a while she may be asleep, and waking up
-          takes a few minutes.
+          <strong className="text-foreground">She&apos;s slow.</strong> She runs on a small free server with no
+          graphics card, so an answer can take a minute, and she answers one person at a time.
         </p>
         <p>
           Each message is checked by a separate AI model before it reaches her, and harmful requests get
