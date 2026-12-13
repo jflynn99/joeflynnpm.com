@@ -30,6 +30,7 @@ const withMDX = createMDX({
     // (via MDXRemote). Nothing in app/ is a .md/.mdx page today, so this only
     // matters if one is added. Mermaid fences are skipped by the wrapper there.
     rehypePlugins: [
+      "rehype-slug",
       ["rehype-pretty-code", { theme: { dark: "github-dark-dimmed", light: "github-light" }, keepBackground: false }],
     ],
   },
