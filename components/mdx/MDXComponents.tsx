@@ -159,12 +159,12 @@ export const mdxComponents: MDXComponents = {
   ),
   h2: (props) => (
     <h2
-      className="mb-3 mt-8 text-2xl font-semibold tracking-tight"
+      className="mb-3 mt-8 scroll-mt-24 text-2xl font-semibold tracking-tight"
       {...props}
     />
   ),
   h3: (props) => (
-    <h3 className="mb-2 mt-6 text-xl font-semibold tracking-tight" {...props} />
+    <h3 className="mb-2 mt-6 scroll-mt-24 text-xl font-semibold tracking-tight" {...props} />
   ),
   h4: (props) => (
     <h4 className="mb-2 mt-4 text-lg font-semibold" {...props} />

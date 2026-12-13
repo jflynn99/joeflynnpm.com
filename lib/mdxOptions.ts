@@ -1,4 +1,5 @@
 import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import type { Element, Root } from "hast";
 
@@ -62,6 +63,8 @@ export const mdxOptions = {
   blockJS: false,
   mdxOptions: {
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeCode],
+    // rehype-slug gives every heading an id (github-slugger, as on GitHub), so
+    // a post can link to its own sections, e.g. [Wealth](#wealth).
+    rehypePlugins: [rehypeSlug, rehypeCode],
   },
 };
