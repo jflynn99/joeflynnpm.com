@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 import { isValidElement } from "react";
 import { renderMermaid, type MermaidDiagram } from "@/lib/mermaid";
+import { hasTypedQuoteMarks } from "@/lib/quoteMarks";
 import { HabitHeatmap } from "@/components/analytics/HabitHeatmap";
 import { EchoGallery } from "@/components/projects/EchoGallery";
 
@@ -179,7 +180,9 @@ export const mdxComponents: MDXComponents = {
   li: (props) => <li className="leading-7" {...props} />,
   blockquote: (props) => (
     <blockquote
-      className="my-6 border-l-4 border-accent pl-4 italic text-muted"
+      className={`my-6 border-l-4 border-accent pl-4 italic text-muted${
+        hasTypedQuoteMarks(props.children) ? " [quotes:none]" : ""
+      }`}
       {...props}
     />
   ),

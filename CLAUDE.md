@@ -233,6 +233,7 @@ frontmatter — that is the whole opt-in, for new and existing content alike.
 
 ## Development Gotchas
 
+- **Quotation marks on quotes:** a blockquote with no typed double quotation marks gets a pair automatically. If any are typed, only those show (`lib/quoteMarks.ts`). When a quote names its speaker on the same line, type the marks, or the closing one lands after the name.
 - **MDX plugins:** When adding remark/rehype plugins, ensure they are configured in BOTH `next.config` AND any `MDXRemote` component options. Always verify rendering after plugin changes.
 
 ## Verification
