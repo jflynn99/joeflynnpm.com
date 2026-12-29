@@ -1,25 +1,23 @@
-// The rules for the two optional pieces of Book data, One-liner and Favourite
-// (both defined in GLOSSARY.md). `npm test` runs them over content/books.
+// The rules for the One-liner, an optional piece of Book data (defined in
+// GLOSSARY.md). `npm test` runs them over content/books.
 
-export const MAX_FAVOURITES = 20;
 export const MAX_ONE_LINER_WORDS = 40;
 
 export interface BookExtrasRef {
   slug: string;
-  frontmatter: { oneLiner?: unknown; favourite?: unknown };
+  frontmatter: { oneLiner?: unknown };
 }
 
 export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-/** Every problem with the Books' One-liners and Favourites, as plain messages. */
+/** Every problem with the Books' One-liners, as plain messages. */
 export function bookExtrasErrors(books: BookExtrasRef[]): string[] {
   const errors: string[] = [];
-  const favourites: string[] = [];
 
   for (const { slug, frontmatter } of books) {
-    const { oneLiner, favourite } = frontmatter;
+    const { oneLiner } = frontmatter;
 
     if (oneLiner !== undefined) {
       if (typeof oneLiner !== "string") {
@@ -35,23 +33,6 @@ export function bookExtrasErrors(books: BookExtrasRef[]): string[] {
         }
       }
     }
-
-    if (favourite !== undefined && typeof favourite !== "boolean") {
-      errors.push(`${slug}: favourite must be true or false`);
-    }
-
-    if (favourite === true) {
-      favourites.push(slug);
-      if (typeof oneLiner !== "string" || oneLiner.trim() === "") {
-        errors.push(`${slug}: a Favourite needs a oneLiner`);
-      }
-    }
-  }
-
-  if (favourites.length > MAX_FAVOURITES) {
-    errors.push(
-      `${favourites.length} Books have favourite: true; the limit is ${MAX_FAVOURITES}`,
-    );
   }
 
   return errors;

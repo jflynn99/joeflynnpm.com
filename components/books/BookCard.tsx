@@ -5,13 +5,15 @@ import { StarRating } from "./StarRating";
 
 interface BookCardProps {
   book: BookListItem;
+  /** On the Goated list, so the cover carries a badge. */
+  goated?: boolean;
 }
 
-export function BookCard({ book }: BookCardProps) {
+export function BookCard({ book, goated = false }: BookCardProps) {
   const { slug, frontmatter, hasReview } = book;
 
   const card = (
-    <div className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-accent/50 hover:bg-card-hover">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-accent/50 hover:bg-card-hover">
       {frontmatter.coverImage ? (
         <div className="relative aspect-[2/3] overflow-hidden bg-background">
           <Image
@@ -29,6 +31,12 @@ export function BookCard({ book }: BookCardProps) {
             {frontmatter.title}
           </span>
         </div>
+      )}
+
+      {goated && (
+        <span className="absolute left-2 top-2 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-background">
+          Goated
+        </span>
       )}
 
       <div className="flex flex-1 flex-col p-4">

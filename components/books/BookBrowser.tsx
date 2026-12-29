@@ -2,12 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { BookListItem } from "@/lib/books";
+import type { GoatedEntry } from "@/lib/goated";
 import { withViewTransition } from "@/lib/view-transition";
 import { BookGrid } from "./BookGrid";
+import { GoatedList } from "./GoatedList";
 import { isFiction as isFictionGenres } from "@/lib/fiction";
 import { starBucket } from "@/lib/ratings";
 
 type Scope = "all" | "fiction" | "non-fiction";
+
+/** A whole-star group, or the Goated tier above it. */
+type RatingFilter = number | "goated";
 
 function normalize(text: string): string {
   return text
@@ -22,12 +27,13 @@ function isFiction(book: BookListItem): boolean {
 
 interface BookBrowserProps {
   books: BookListItem[];
+  goated: GoatedEntry[];
 }
 
-export function BookBrowser({ books }: BookBrowserProps) {
+export function BookBrowser({ books, goated }: BookBrowserProps) {
   const [query, setQuery] = useState("");
   const [activeGenre, setActiveGenre] = useState<string | null>(null);
-  const [activeRating, setActiveRating] = useState<number | null>(null);
+  const [activeRating, setActiveRating] = useState<RatingFilter | null>(null);
   const [scope, setScope] = useState<Scope>("all");
 
   // Apply any deep-linked filters after hydration (the page itself is static)
@@ -44,6 +50,7 @@ export function BookBrowser({ books }: BookBrowserProps) {
     if (q) setQuery(q);
     if (genre) setActiveGenre(genre);
     if (rating >= 1 && rating <= 5) setActiveRating(rating);
+    if (params.get("rating") === "goated") setActiveRating("goated");
     if (shelf === "fiction" || shelf === "non-fiction") setScope(shelf);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
@@ -87,23 +94,46 @@ export function BookBrowser({ books }: BookBrowserProps) {
     return counts;
   }, [books]);
 
-  const filtered = useMemo(() => {
+  const goatedSlugs = useMemo(
+    () => new Set(goated.flatMap((entry) => entry.books.map((book) => book.slug))),
+    [goated]
+  );
+
+  // Every filter except the rating, which decides between the grid and the list.
+  const matches = useMemo(() => {
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
-    return books.filter((book) => {
+    return (book: BookListItem, seriesTitle = "") => {
       if (scope === "fiction" && !isFiction(book)) return false;
       if (scope === "non-fiction" && isFiction(book)) return false;
       if (activeGenre && !(book.frontmatter.genres ?? []).includes(activeGenre))
         return false;
-      if (activeRating && starBucket(book.frontmatter.rating) !== activeRating) return false;
       if (tokens.length > 0) {
         const haystack = normalize(
-          `${book.frontmatter.title} ${book.frontmatter.author}`
+          `${seriesTitle} ${book.frontmatter.title} ${book.frontmatter.author}`
         );
         if (!tokens.every((t) => haystack.includes(t))) return false;
       }
       return true;
-    });
-  }, [books, query, scope, activeGenre, activeRating]);
+    };
+  }, [query, scope, activeGenre]);
+
+  const showGoated = activeRating === "goated";
+
+  const filtered = useMemo(
+    () =>
+      books.filter(
+        (book) =>
+          (activeRating === null || starBucket(book.frontmatter.rating) === activeRating) &&
+          matches(book)
+      ),
+    [books, activeRating, matches]
+  );
+
+  // A series stays in the list when any one of its Books matches.
+  const filteredGoated = useMemo(
+    () => goated.filter((entry) => entry.books.some((book) => matches(book, entry.title))),
+    [goated, matches]
+  );
 
   const isFiltered =
     query !== "" || scope !== "all" || activeGenre !== null || activeRating !== null;
@@ -187,6 +217,14 @@ export function BookBrowser({ books }: BookBrowserProps) {
         >
           All ratings
         </button>
+        <button
+          onClick={() =>
+            withViewTransition(() => setActiveRating(showGoated ? null : "goated"))
+          }
+          className={chipClass(showGoated)}
+        >
+          Goated ({goated.length})
+        </button>
         {[5, 4, 3, 2, 1].map((rating) => (
           <button
             key={rating}
@@ -227,7 +265,9 @@ export function BookBrowser({ books }: BookBrowserProps) {
       {/* Result count */}
       {isFiltered && (
         <p className="mb-6 text-sm text-muted">
-          Showing {filtered.length} of {books.length} books
+          {showGoated
+            ? `Showing ${filteredGoated.length} of ${goated.length} Goated picks, my all-time favourites`
+            : `Showing ${filtered.length} of ${books.length} books`}
           <button
             onClick={clearAll}
             className="ml-3 text-accent hover:text-accent-hover"
@@ -237,7 +277,11 @@ export function BookBrowser({ books }: BookBrowserProps) {
         </p>
       )}
 
-      <BookGrid books={filtered} />
+      {showGoated ? (
+        <GoatedList entries={filteredGoated} />
+      ) : (
+        <BookGrid books={filtered} goatedSlugs={goatedSlugs} />
+      )}
     </>
   );
 }

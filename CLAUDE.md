@@ -85,12 +85,11 @@ Every book also needs a `pages:` line (a whole number, placed after `dateRead:`)
 
 `npm test` fails if any book is missing `pages`, or any non-podcast book is missing `published`, and CI runs it on every PR and push to main.
 
-Two optional fields record Joe's picks (both defined in `GLOSSARY.md`):
+One optional field, defined in `GLOSSARY.md`:
 
 - `oneLiner:` one sentence, 40 words at most, on why the Book matters. It is Joe's words: ask him for it and never write it for him, the same rule as Voices taglines.
-- `favourite: true` marks one of the Books Joe would press on someone. At most 20 Books carry it, and every Favourite needs a `oneLiner`. It does not depend on rating.
 
-`npm test` fails on a 21st Favourite, a Favourite without a One-liner, or a One-liner that is empty or over 40 words.
+`npm test` fails on a One-liner that is empty or over 40 words.
 
 `rating:` is 0 (unrated) to 5 in quarter steps, as Goodreads allows (`rating: 3.5`, `rating: 3.75`). Stars fill partly to match. The /books rating chips and the /analytics distribution put a quarter rating under the whole star below it (3.75 is a 3★), through `starBucket` in `lib/ratings.ts`; averages use the exact value. `npm test` fails on any other value, such as 3.3.
 
@@ -99,6 +98,19 @@ Do not add `undated: true` to a new book. It marks the older books that were log
 Notes:
 - Fiction vs Non-fiction derives from genres, via the one shared rule in `lib/fiction.ts` (used by the /books toggle, the books chat search, and the reading stats). Fiction genres are: Sci-Fi, Fantasy, Literary Fiction, Historical Fiction, Classics, Crime & Thriller, Horror. A book with any Fiction genre is Fiction, except that when Classics is its only Fiction genre and it also has a Non-fiction genre (e.g. `["Classics", "Philosophy"]`), it is Non-fiction. A book with no genres is treated as non-fiction and appears under no genre chip.
 - Reading stats on /analytics come from the book MDX frontmatter (`lib/readingStats.ts`), so a new book shows in the stats as soon as it is published. `goodreads_library_export.csv` is no longer read by the site.
+
+## Goated
+
+Joe's all-time favourites, the tier above five stars, come from `content/goated.json` (see `GLOSSARY.md`). They show as the Goated filter beside the star ratings on /books (`/books?rating=goated`), which swaps the cover grid for a list with Mini Reviews, and as a row of the first six covers on the home page. There is no cap, and the list follows the file's order, which is Joe's. To add one, append an entry:
+
+```json
+{ "books": ["station-eleven"], "miniReview": "Joe's words" }
+```
+
+- `books:` slugs of Books already on the site. For a series, list each one and add a `title:` for the whole entry.
+- `miniReview:` 80 words at most. It is Joe's words: ask him for it and never write it for him. Fixing his spelling and grammar is fine.
+
+`npm test` fails on an unknown or repeated slug, a series without a title, or a mini review that is empty or too long.
 
 ## Current Reads
 
