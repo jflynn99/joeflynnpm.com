@@ -1,6 +1,47 @@
 [
   {
     "books": [
+      "sapiens-a-brief-history-of-humankind"
+    ],
+    "miniReview": "My most gifted book. It was so incredibly refreshing, so counterintuitive, and it blew me and many others away. A wonderful way of looking at history in the grandest sense. Maybe not always perfectly accurate, but essential."
+  },
+  {
+    "title": "Hyperion and The Fall of Hyperion",
+    "books": [
+      "hyperion-hyperion-cantos-1",
+      "the-fall-of-hyperion-hyperion-cantos-2"
+    ],
+    "miniReview": "Book one is an all-time masterpiece and sci-fi royalty. Epic and mysterious, riffing on The Canterbury Tales and the poetry of John Keats, it features one of the best \"bad\" guys ever created, and the Catholic Church, of course. Book two is five-star sci-fi with a more conventional structure."
+  },
+  {
+    "title": "The Three-Body Problem trilogy",
+    "books": [
+      "the-three-body-problem-remembrance-of-earths-past-1",
+      "the-dark-forest-remembrance-of-earths-past-2",
+      "deaths-end-remembrance-of-earths-past-3"
+    ],
+    "miniReview": "My favourite series when I read it: incredibly inventive, twisted, and surprising time and time again. The escalation within book one, and on through to the end of book three, is unparalleled."
+  },
+  {
+    "books": [
+      "station-eleven"
+    ],
+    "miniReview": "Shakespearean post-apocalypse with incredible in-world fiction. It stretches the mind, asks pertinent questions about what it means to be human, and is wildly entertaining and wonderfully structured. Survival is insufficient."
+  },
+  {
+    "books": [
+      "how-emotions-are-made-the-secret-life-of-the-brain"
+    ],
+    "miniReview": "I've gifted this book more than any other bar one. Outstanding science, full of eye-opening experiments and ideas. I may not agree with all her conclusions, but she makes a strong case."
+  },
+  {
+    "books": [
+      "the-infinity-machine-demis-hassabis-deepmind-and-the-quest-for-superintelligence"
+    ],
+    "miniReview": "This is an outstanding story, biography, and history of the last twenty years or so in AI by the writer and journalist Sebastian Mallaby. It will make my (and many others') book of the year lists without doubt."
+  },
+  {
+    "books": [
       "there-is-no-antimemetics-division"
     ],
     "miniReview": "Chilling, original sci-fi horror. Atmospheric and properly scary."
@@ -16,12 +57,6 @@
       "the-overstory"
     ],
     "miniReview": "A sweeping epic where trees take centre stage, told through nine touching human stories."
-  },
-  {
-    "books": [
-      "station-eleven"
-    ],
-    "miniReview": "Shakespearean post-apocalypse with incredible in-world fiction. It stretches the mind, asks pertinent questions about what it means to be human, and is wildly entertaining and wonderfully structured. Survival is insufficient."
   },
   {
     "books": [
@@ -43,33 +78,10 @@
     "miniReview": "The best fantasy series. The grim darkness, the brutality, the grand set-up. Just hope he finishes it."
   },
   {
-    "title": "The Three-Body Problem trilogy",
-    "books": [
-      "the-three-body-problem-remembrance-of-earths-past-1",
-      "the-dark-forest-remembrance-of-earths-past-2",
-      "deaths-end-remembrance-of-earths-past-3"
-    ],
-    "miniReview": "My favourite series when I read it: incredibly inventive, twisted, and surprising time and time again. The escalation within book one, and on through to the end of book three, is unparalleled."
-  },
-  {
-    "title": "Hyperion and The Fall of Hyperion",
-    "books": [
-      "hyperion-hyperion-cantos-1",
-      "the-fall-of-hyperion-hyperion-cantos-2"
-    ],
-    "miniReview": "Book one is an all-time masterpiece and sci-fi royalty. Epic and mysterious, riffing on The Canterbury Tales and the poetry of John Keats, it features one of the best \"bad\" guys ever created, and the Catholic Church, of course. Book two is five-star sci-fi with a more conventional structure."
-  },
-  {
     "books": [
       "bad-blood-secrets-and-lies-in-a-silicon-valley-startup"
     ],
     "miniReview": "Fantastic investigative journalism from inside the Theranos scandal. As good as, or better than, The Dropout."
-  },
-  {
-    "books": [
-      "how-emotions-are-made-the-secret-life-of-the-brain"
-    ],
-    "miniReview": "I've gifted this book more than any other bar one. Outstanding science, full of eye-opening experiments and ideas. I may not agree with all her conclusions, but she makes a strong case."
   },
   {
     "books": [
@@ -79,21 +91,9 @@
   },
   {
     "books": [
-      "the-infinity-machine-demis-hassabis-deepmind-and-the-quest-for-superintelligence"
-    ],
-    "miniReview": "This is an outstanding story, biography, and history of the last twenty years or so in AI by the writer and journalist Sebastian Mallaby. It will make my (and many others') book of the year lists without doubt."
-  },
-  {
-    "books": [
       "alexander-god-king-man"
     ],
     "miniReview": "Top three history book, ever."
-  },
-  {
-    "books": [
-      "sapiens-a-brief-history-of-humankind"
-    ],
-    "miniReview": "My most gifted book. It was so incredibly refreshing, so counterintuitive, and it blew me and many others away. A wonderful way of looking at history in the grandest sense. Maybe not always perfectly accurate, but essential."
   },
   {
     "books": [
