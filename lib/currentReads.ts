@@ -6,6 +6,9 @@ import fs from "fs";
 import path from "path";
 import { z } from "zod";
 import { getBookListItems } from "./books.ts";
+import { withoutSeries } from "./seriesTitle.ts";
+
+export { withoutSeries };
 
 const currentReadSchema = z.strictObject({
   title: z.string().min(1),
@@ -36,11 +39,6 @@ export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export function formatStarted(started: string): string {
   const [year, month] = started.split("-");
   return `${MONTHS[Number(month) - 1]} ${year}`;
-}
-
-/** "Days Without End (Days Without End, #1)" → "Days Without End". Goodreads-style series suffix. */
-export function withoutSeries(title: string): string {
-  return title.replace(/\s*\([^()]*#\d+[^()]*\)$/, "");
 }
 
 /** Validate the raw list against the Books on the site. Throws on anything wrong. */

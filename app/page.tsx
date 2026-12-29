@@ -1,7 +1,8 @@
 import { Container } from "@/components/layout";
-import { Hero, RightNow, LatestPosts, FeaturedProject, Voices } from "@/components/home";
+import { Goated, Hero, RightNow, LatestPosts, FeaturedProject, Voices } from "@/components/home";
 import { getHomeVoices } from "@/lib/voices";
 import { getCurrentReads } from "@/lib/currentReads";
+import { getGoated } from "@/lib/goated";
 import { getLatestPosts } from "@/lib/posts";
 import { getFeaturedProjects } from "@/lib/projects";
 
@@ -21,6 +22,8 @@ export default function HomePage() {
       <LatestPosts posts={latestPosts} />
 
       <RightNow reads={currentReads} />
+
+      <Goated entries={getGoated()} />
 
       <Voices voices={homeVoices} />
     </Container>

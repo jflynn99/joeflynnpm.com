@@ -23,8 +23,6 @@ export interface BookFrontmatter {
   ogCard?: boolean;
   /** One sentence in Joe's words on why the Book matters; 40 words at most. */
   oneLiner?: string;
-  /** One of the 20 at most Books Joe would press on someone. Needs a One-liner. */
-  favourite?: boolean;
 }
 
 // A book stripped of its review content, safe to send to client components

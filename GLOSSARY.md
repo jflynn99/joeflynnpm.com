@@ -76,9 +76,13 @@ _Avoid_: Edition year, release date
 One sentence in Joe's own words, 40 words at most, on why a Book matters. Optional; in frontmatter it is `oneLiner`. Never written for him.
 _Avoid_: Blurb, summary, tagline (that word belongs to Voices)
 
-**Favourite**:
-One of the 20 at most Books Joe would press on someone, chosen by hand and independent of rating. Every Favourite has a One-liner. In frontmatter it is `favourite: true`.
-_Avoid_: Five-star pick (the 404 page's five-star Books are a separate idea), top book
+**Goated**:
+The tier above five stars: Joe's all-time favourites, chosen by hand, with no cap. An entry is one Book or a series, and every entry has a Mini Review. The list and its order live in `content/goated.json`, shown as the Goated filter on /books. A Goated Book keeps its rating, so it still counts as 5★.
+_Avoid_: Favourite, top 20, five-star pick (the 404 page's five-star Books are a separate idea)
+
+**Mini Review**:
+What Joe says about a Goated entry, in his own words, 80 words at most. Never written for him. The full review, if there is one, stays on the Book's page.
+_Avoid_: Blurb, One-liner (that is one sentence on any Book)
 
 **Fiction / Non-fiction**:
 The split of Books by Genre. Classics counts as Fiction unless the Book also carries a Non-fiction Genre. So a classic novel is tagged Classics + a Fiction Genre (e.g. Literary Fiction), and Classics + Philosophy means a non-fiction work such as Phaedo.

@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { getAllProjects } from "@/lib/projects";
 import { getAllBooks, isBookInSitemap } from "@/lib/books";
+import { getGoated, goatedEntryFor } from "@/lib/goated";
 
 const SITE_URL = "https://joeflynnpm.com";
 
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const projects = getAllProjects();
   const books = getAllBooks();
+  const goated = getGoated();
 
   const blogUrls = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
@@ -78,7 +80,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogUrls,
     ...projectUrls,
     ...books
-      .filter(isBookInSitemap)
+      // A Mini Review shows on an unreviewed Book's page, so that page is not thin.
+      .filter((book) => isBookInSitemap(book) || goatedEntryFor(book.slug, goated))
       .map((book) => ({
         url: `${SITE_URL}/books/${book.slug}`,
         lastModified: new Date(book.frontmatter.dateRead),

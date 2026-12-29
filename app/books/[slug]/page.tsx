@@ -7,6 +7,7 @@ import { Container } from "@/components/layout";
 import { GenreNeighbours, StarRating } from "@/components/books";
 import { getBookBySlug, getBookListItems, getBookSlugs, type BookListItem } from "@/lib/books";
 import { withoutSeries } from "@/lib/currentReads";
+import { getGoated, GOATED_HREF, goatedEntryFor } from "@/lib/goated";
 import { genreNeighbours } from "@/lib/genreNeighbours";
 import { readMonth, readingNeighbours } from "@/lib/readingOrder";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -128,6 +129,9 @@ export default async function BookPage({ params }: BookPageProps) {
   const allBooks = getBookListItems();
   const listItem = { slug: book.slug, frontmatter, hasReview: book.hasReview };
   const neighbours = genreNeighbours(book.slug, allBooks);
+  const goated = goatedEntryFor(book.slug, getGoated());
+  // A reviewed Book speaks for itself; an unreviewed one shows its Mini Review.
+  const quote = frontmatter.oneLiner ?? (book.hasReview ? undefined : goated?.miniReview);
 
   return (
     <article>
@@ -166,8 +170,16 @@ export default async function BookPage({ params }: BookPageProps) {
               {frontmatter.title}
             </h1>
             <p className="mt-1 text-lg text-muted">{frontmatter.author}</p>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <StarRating rating={frontmatter.rating} size="lg" />
+              {goated && (
+                <Link
+                  href={GOATED_HREF}
+                  className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+                >
+                  Goated
+                </Link>
+              )}
             </div>
             <ReadingOrderLine book={listItem} books={allBooks} />
             {frontmatter.genres && frontmatter.genres.length > 0 && (
@@ -196,9 +208,9 @@ export default async function BookPage({ params }: BookPageProps) {
           </div>
         </header>
 
-        {frontmatter.oneLiner && (
+        {quote && (
           <p className="mb-8 border-l-2 border-accent pl-4 text-lg italic">
-            {frontmatter.oneLiner}
+            {quote}
           </p>
         )}
 
