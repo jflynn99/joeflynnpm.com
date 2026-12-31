@@ -38,15 +38,15 @@ export async function generateMetadata({
 
   const { frontmatter } = post;
 
-  // A generated card wins when the post opts in; otherwise the hero image
-  // stays the share image, exactly as before.
+  // The post's own title card wins, then a generated card when the post opts
+  // in; otherwise the hero image stays the share image.
   const card = ogCardUrl({
     ogCard: frontmatter.ogCard,
     title: frontmatter.title,
     kicker: "BLOG",
     img: frontmatter.image,
   });
-  const shareImage = card ?? frontmatter.image;
+  const shareImage = frontmatter.cardImage ?? card ?? frontmatter.image;
 
   return {
     title: frontmatter.title,
