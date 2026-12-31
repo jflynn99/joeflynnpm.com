@@ -1,0 +1,102 @@
+---
+title: "Product Management in the Software Singularity"
+date: "2026-12-31"
+description: "Software is becoming faster to build than to plan. I don't think that ends knowledge work, and I think it increases the importance of real Product Management."
+image: "/images/blog/product-management-in-the-software-singularity.jpg"
+ogCard: true
+tags: ["AI", "Claude Code", "Product", "Work"]
+---
+
+## Faster to Build Than to Plan
+
+I am increasingly aligned with [those](https://blog.samaltman.com/the-gentle-singularity) [at the](https://x.com/elonmusk/status/2079839398959697982) [labs](https://www.bbc.co.uk/news/articles/cq1436k00yvlo) and [leading software businesses](https://www.axios.com/2026/08/19/stripe-payments-openrouter-singularity) when they say we are entering the singularity - although for now a narrow version of it, a software singularity. As [Boris Cherny](https://borischerny.com/ai/2026/12/21/software-singularity.html) calls it "the point at which software becomes faster to build than to plan". This will clearly have enormous impacts on all knowledge work, and Product Management in particular. But I do not think this ends knowledge work (yey?) and I think it **increases** the importance of real Product Management.
+
+The core skills of the role are essential in this new context, though I doubt it will suit all current PMs, and I expect either the title or the talent pool to shift somewhat.
+
+A year ago in the midst of mild delirium from my first Claude Code projects [I wrote](https://joeflynnpm.com/blog/product-managers-in-the-command-line-interface) that Product Management was "in a prime position to be disrupted", and that a softer version of Claude Code "would spread like wildfire". [Cowork launched](https://www.techcrunch.com/2026/01/12/anthropics-new-cowork-tool-offers-claude-code-without-the-code/) just 13 days later to much fanfare. In my personal and professional experience this year it was indeed Claude Code that changed Product Management - the excellence of the app has overcome my minor CLI worries from a year ago. A minority of the devs I know still use the CLI, and virtually no PMs or Designers, but Claude Code is almost universally adored and is simply the default tool for most knowledge workers in my organisation. By historical standards it is an incredibly quick (and successful) shift.
+
+Some companies have already reorganised around AI, changing how they operate not just how they execute - many others will follow as agents become even more useful. Just listening to those at the labs, or the most AI pilled commentators can be jarring, scary even. I think that all code people use will be rewritten by agents in the next few years. Just a few years ago that statement would have been laughed out of the room. As this happens it is normal to ask if all knowledge work will be done by the models shortly too. I don't think so, and I have our economist friends to thank.
+
+## The Bottlenecks Are the Opportunity
+
+It is clear I think AI will be transformational. I estimate there is almost no chance (\<0.1%) it is a bust, even if there is financial turmoil, the technology is here to stay. My guess is there is maybe a 10% chance that the software singularity becomes a full technological singularity with revolutions in all domains in the next few years. In versions of the future like that there is not so much scope for PMs. But I feel we are far more likely to have pronounced but jagged AI powered progress for many years yet. Beyond the current issues with the technology itself, there are economics to contend with.
+
+I have previously [documented my surprise](https://joeflynnpm.com/blog/happy-shiny-people) at the suggested GDP numbers the likes of Tyler [Cowen](https://marginalrevolution.com/marginalrevolution/2025/02/why-i-think-ai-take-off-is-relatively-slow.html) and Daron Acemoglu were predicting - they seemed so low! But I have come around to the core ideas, even if I am more aligned with predictions of the economists below.
+
+Jason Crawford outlines the [main issues](https://newsletter.rootsofprogress.org/p/the-slow-explosion) with rapid change for those that are already convinced by the technology. Well known bottlenecks and slow diffusion due to systemic and very human reasons will slow impact on both GDP (his argument) and PM work (my argument).
+
+- **Amdahl's Law** - In computer science, speeding up aspects of a larger flow only helps so much. If you speed up half of a 100 hour task by 10x (say writing the code for a new product launch) the overall delivery is still 55 hours. The other parts of the flow need the same increase to avoid bottlenecking the process. Yes, some of this can be done, but I doubt it all can, AI remains jagged.
+- **Baumol's cost disease** - On the cost front, as the automated part gets cheaper, more of the spend goes on the part that still needs people. For software, it will be reviewing, securing code, and deciding what to build initially.
+- **Regulation** - Some work needs a person in the loop by law, or because *someone* has to be accountable.
+
+```mermaid
+gantt
+    title Code 10x faster, launch not even 2x
+    dateFormat X
+    axisFormat %s
+    section Before (100 hours)
+    Writing the code (50) :a1, 0, 50s
+    Everything else (50) :a2, after a1, 50s
+    section With agents (55 hours)
+    Writing the code (5) :b1, 0, 5s
+    Everything else (50) :b2, after b1, 50s
+```
+
+*Numbers made up to show the point.*
+
+[Matt Clancy](https://mattsclancy.substack.com/p/how-fast-can-a-rich-country-grow) has more along the same lines: "my best guess is that if we have very rapid AI and robotics progress, per capita growth will rise to 4-8% per year (a 2-4x acceleration) for several decades as adoption of the technology happens throughout the economy."
+
+You can have incredible, transformational AI impact and it takes time to diffuse, we will for sure have bottlenecks. The bottlenecks are opportunity. Prime ground for PMs.
+
+## Old Skills, New Context
+
+As more tasks are handed to the models people need to move up the chain, to manage the output. In classic Software Engineering this is clear, practically and conceptually - define the task, review the output, verify it is secure and that the code does what was asked. PM work is less well defined, the role is many things to many people. But I agree with Marty [Cagan](https://www.svpg.com/ai-and-the-future-of-the-product-role/) that managing delivery and specifying precisely what to build will drop in importance for PMs, while discovering what to build and owning the outcome will increase in value. The ability to push a vision across the organisation is crucial.
+
+Many orgs now have a 'software factory' - a controversial name for a simple idea. Specs and prototypes in, agents build and test, working code up to the standards of the organisation comes out. PM work is one way to feed the factory, with detailed PRDs or specs but also more indirectly with the big ideas too. Product managers will need a renewed focus on understanding the business problem to be solved, not only the feature to build. They can also identify and specifically target bottlenecks, removing friction from the whole loop, wherever it is located, not only their space. Engineers can take more of the specification work, the step right before the agents build. Engineers review code - does it safely work as specified? PMs evaluate the product - does it meet the business need?
+
+To oversimplify:
+
+- **Understand the problem** (including locating the bottlenecks) - traditional discovery and prioritisation. Discovery may not face fundamental change, yes more data and more synthesis but it is the same skill - applied over a wider area. Similarly prioritisation is the same but in a new much faster dynamic - the weighting to build time drops off a cliff.
+
+- **Apply the agents** - getting things done, in the past this was working with the dev team, it is still this except the coding will be done by agents. It is a skill getting work "agent ready". I saw it fail myself making [Really Important Metrics](https://joeflynnpm.com/projects/fun-with-fable-part-2-really-important-metrics), it worked in minutes but letting the agent decide for itself produced slop. Easy things PMs can directly feed to the agents (who are virtual team members), harder tasks go to developers to specify. Again, the speed is what is different, things will be made in hours not months.
+
+- **Evaluate the output** - setting the right business acceptance criteria and saying no. Sound familiar? It should. But this now happens faster, automated evaluations and monitoring will be required. When building my LLM [Echo](https://joeflynnpm.com/projects/post-training-echo-my-own-llm) my blind test preferred v3, while the evals preferred v4, I had to use my judgement to decide, going with v4 as the score for preferences was 11/9 - realistically a tie.
+
+- **Own the outcome** - accountability. Same as always with the change that agents can't (yet :) ) be responsible. In my view this person is empowered not eroded by the new dynamic. There will be more of a focus on **outcomes** over areas.
+
+## Small Teams, Big Horsepower
+
+The way teams work will change. We are already seeing smaller teams, with more horsepower. [Ethan Mollick](https://www.oneusefulthing.org/p/the-organizational-ai-gap) hears from some executives of teams with 2 or 3 humans working with agents that are 10 to 100 times more productive. Expect to see outcome based teams that are more cross functional than before, often with a Directly Responsible Individual (DRI). The person does not have to be a PM, but many are well suited for it as long as they step up.
+
+DRIs will need to be able to say no. There will be less focus on roadmaps and backlog management. They will need to lead cross-functional change and speak from a technical perspective. You could see leaders take these roles, even people from specialised orgs outside of P&E like sales. Certainly, some engineers are well suited to this too, with the technical depth already in place it is the understanding of the problem and ownership of the outcome that will be newish. They will build more without PM input.
+
+My colleague [Ludovic Dorival goes further](https://www.linkedin.com/feed/update/urn:li:activity:7527415946748100608/), saying most developers will become Product Engineers, and that the rare skill is now "what should we build, for whom, and how will we know it worked". I agree on the skill but short to medium term I see the DRI model working well, with smaller empowered teams of high agency specialists (PM, Eng, Design + others) driving outcomes.
+
+The exact configuration will change per team/project as opposed to groups of more generic [Product builders](https://digg.com/ai/9762moxr). So even as everyone is enabled to do more outside of their area of expertise, the taste and craft of each role matters more - and this will remain the case in the software singularity.
+
+Sergey Brin seems to have become maybe the most high profile [DRI](https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0). The Google cofounder has spun up a team hyper focused on AI, especially RSI (recursive self improvement), without official title or domain. Set up in the kitchen, he attracted the best around him and has delivered exceptional results on the model front it must be said.
+
+A word of warning, it is likely that the new organisations as well as new ways of working will cause friction in existing structures. :)
+
+## Bravery in the Face of Discomfort
+
+The wonderful [Hilary Gridley has a list](https://hils.substack.com/p/your-kid-doesnt-need-to-learn-ai) for what to teach kids in the age of AI. It (deliberately) reads like a PM job description.
+
+"Teach them to:
+
+- think clearly
+- communicate well
+- have a point of view
+- set good goals
+- solve problems
+- experiment and be creative
+- work through struggles
+- be brave in the face of discomfort"
+
+Perfect. These are the skills that we need, and that will thrive in the software singularity. To riff off a [Roon](https://x.com/tszzl/status/1577059345883283456) tweet, it is the courage to try that will be in shorter supply than the ability to do. For PMs this can be a golden period. As [Boris](https://borischerny.com/ai/2026/12/21/software-singularity.html) notes -
+
+> "I am increasingly finding that most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions."
+
+Imagine and build the best products, attack the bottlenecks - we have never been so empowered.
+
+Hero image: [Adolph Menzel, *The Iron Rolling Mill*, 1875](https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg) (cropped), public domain via Wikimedia Commons.
