@@ -11,6 +11,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   const { slug, frontmatter, readingTime } = post;
+  const cardImage = frontmatter.cardImage ?? frontmatter.image;
 
   return (
     <article
@@ -20,10 +21,10 @@ export function PostCard({ post }: PostCardProps) {
       style={{ viewTransitionName: `post-${slug}` } as CSSProperties}
     >
       <Link href={`/blog/${slug}`} className="block">
-        {frontmatter.image && (
+        {cardImage && (
           <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-lg bg-card">
             <Image
-              src={frontmatter.image}
+              src={cardImage}
               alt={frontmatter.title}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-105"

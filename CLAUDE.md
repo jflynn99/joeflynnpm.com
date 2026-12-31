@@ -181,6 +181,9 @@ frontmatter — that is the whole opt-in, for new and existing content alike.
   the repo, so restyling every card is a single edit to that file.
 - `image` / `coverImage` stays the page hero. The card only replaces the
   **share** image, and only when `ogCard: true` is set.
+- Blog posts can also set `cardImage:` to a saved 1200×630 title card. Post lists
+  (/blog and the home page) and the share image use it, while `image` stays the
+  page hero. Without it, post lists show `image`.
 - Without the flag, sharing behaviour is unchanged — the page's own image is
   used, as before.
 - Colours in the card are the `globals.css` OKLCH tokens hand-resolved to sRGB,

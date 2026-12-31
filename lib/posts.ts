@@ -8,6 +8,8 @@ export interface PostFrontmatter {
   date: string;
   description: string;
   image?: string;
+  /** Title card for post lists and sharing, when the hero is a different picture. */
+  cardImage?: string;
   tags: string[];
   published?: boolean;
   /** Opt in to a generated social card instead of `image` for og:image. */
