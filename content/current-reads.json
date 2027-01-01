@@ -1,13 +1,13 @@
 [
   {
-    "title": "The Housekeeper and the Professor",
-    "author": "Yōko Ogawa",
-    "coverImage": "/images/books/the-housekeeper-and-the-professor.jpg"
-  },
-  {
     "title": "Einstein: His Life and Universe",
     "author": "Walter Isaacson",
     "started": "2026-12",
     "coverImage": "/images/books/einstein-his-life-and-universe.jpg"
+  },
+  {
+    "title": "The End of Everything",
+    "author": "M. John Harrison",
+    "coverImage": "/images/books/the-end-of-everything.jpg"
   }
 ]
