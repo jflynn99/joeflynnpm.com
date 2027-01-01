@@ -18,9 +18,12 @@
  *   - Bedtime reading?: Yes/No
  *   - Olive oil?: Yes/No
  *   - Shower: Categorical (e.g., "Cold", "Hot", "Both")
- *   - Alcohol: Yes/No
+ *   - Alcohol: Yes/No (the form dropped this from 2027; without the column it comes from the count)
  *   - Phone time: Minutes
  *   - Alcohol Drink Count: Number (kept only on Alcohol = Yes days, as "Alcohol drinks")
+ *
+ * This is an allow-list. Columns left out (the day's ratings, "Anything off?", gratitude, notes,
+ * and so on) are private and never reach the site.
  */
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
@@ -146,6 +149,11 @@ function convertToJSON(csvContent) {
         dayData[colName] = row[idx];
       }
     });
+
+    // From 2027 the form asks only for a count, so the count says whether it was a drinking day.
+    if (!("Alcohol" in columnIndices) && dayData["Alcohol drinks"] !== undefined) {
+      dayData["Alcohol"] = parseFloat(dayData["Alcohol drinks"]) > 0 ? "Yes" : "No";
+    }
 
     // Drink counts are only meaningful on drinking days (stray values on "No" days are mis-taps,
     // and before 2026 this column held a time)
